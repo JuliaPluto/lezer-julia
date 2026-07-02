@@ -40,8 +40,8 @@ Program(
   AbstractDefinition(abstract, type, TypeHead(ParametrizedExpression(Identifier, BraceExpression(Identifier, Identifier))), end),
   AbstractDefinition(abstract, type, TypeHead(ParametrizedExpression(Identifier, BraceExpression(BinaryExpression(Identifier, TypeComparisonOp, Identifier)))), end),
 
-  AbstractDefinition(abstract, type, TypeHead(BinaryExpression(Identifier, TypeComparisonOp, Identifier)), end),
-  AbstractDefinition(abstract, type, TypeHead(BinaryExpression(ParametrizedExpression(Identifier, BraceExpression(Identifier)), TypeComparisonOp, Identifier)), end),
+  AbstractDefinition(abstract, type, TypeHead(TypeHeadSubtype(TypeHeadSubtypeLhs(Identifier, TypeComparisonOp), TypeHeadSubtypeRhs(Type(Identifier)))), end),
+  AbstractDefinition(abstract, type, TypeHead(TypeHeadSubtype(TypeHeadSubtypeLhs(ParametrizedExpression(Identifier, BraceExpression(Identifier)), TypeComparisonOp), TypeHeadSubtypeRhs(Type(Identifier)))), end),
 )
 
 
@@ -54,7 +54,7 @@ primitive type Ptr{T} 32 end
 ==>
 Program(
   PrimitiveDefinition(primitive, type, TypeHead(Identifier), IntegerLiteral, end),
-  PrimitiveDefinition(primitive, type, TypeHead(BinaryExpression(Identifier, TypeComparisonOp, Identifier)), IntegerLiteral, end),
+  PrimitiveDefinition(primitive, type, TypeHead(TypeHeadSubtype(TypeHeadSubtypeLhs(Identifier, TypeComparisonOp), TypeHeadSubtypeRhs(Type(Identifier)))), IntegerLiteral, end),
   PrimitiveDefinition(primitive, type, TypeHead(ParametrizedExpression(Identifier, BraceExpression(Identifier))), IntegerLiteral, end),
 )
 
@@ -122,10 +122,12 @@ Program(
   StructDefinition(
     struct,
     TypeHead(
-      BinaryExpression(
-        ParametrizedExpression(Identifier, BraceExpression(BinaryExpression(Identifier, TypeComparisonOp, Identifier))),
-        TypeComparisonOp,
-        Identifier
+      TypeHeadSubtype(
+        TypeHeadSubtypeLhs(
+          ParametrizedExpression(Identifier, BraceExpression(BinaryExpression(Identifier, TypeComparisonOp, Identifier))),
+          TypeComparisonOp
+        ),
+        TypeHeadSubtypeRhs(Type(Identifier))
       )
     ),
     BinaryExpression(Identifier, SubTypeOp, Type(Identifier)),
@@ -145,7 +147,7 @@ end
 Program(
   StructDefinition(
     mutable, struct,
-    TypeHead(BinaryExpression(Identifier, TypeComparisonOp, Identifier)),
+    TypeHead(TypeHeadSubtype(TypeHeadSubtypeLhs(Identifier, TypeComparisonOp), TypeHeadSubtypeRhs(Type(Identifier)))),
     BinaryExpression(Identifier, SubTypeOp, Type(ParametrizedExpression(Identifier, BraceExpression(Identifier)))),
     end
   ),
