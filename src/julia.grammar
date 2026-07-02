@@ -175,7 +175,17 @@ compound-statement-idx[@isGroup=CompoundStatement] {
   )
 }
 
-TypeHead { primary-expr<expr> | BinaryExpression<expr> }
+// The type name and (optional) supertype of a type definition.
+//
+// `A <: B` is the common, well-formed case: it gets a dedicated alternative
+// whose operands are labeled `TypeHeadSubtypeLhs` (the type being defined) and
+// `TypeHeadSubtypeRhs` (the supertype) so highlighting can target the *name*.
+// Top-level `<:` gets a dedicated reading so the regular BinaryExpression tree
+// shape stays consistent everywhere else.
+TypeHead {
+  primary-expr<expr>
+  | TypeHeadSubtype[@dynamicPrecedence=1] { TypeHeadSubtypeLhs { primary-expr<expr> !comparison TypeComparisonOp } TypeHeadSubtypeRhs { Type } }
+}
 
 definition[@isGroup=Definition] {
   ( AbstractDefinition { kwid<'abstract'> kwid<'type'> TypeHead end }

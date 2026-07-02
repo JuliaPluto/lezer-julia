@@ -22,6 +22,13 @@ export const juliaHighlighting = styleTags({
   ),
   "CallExpression/VariableName": t.function(t.variableName),
 
+  // Type names being defined (struct / mutable struct / abstract type /
+  // primitive type). The subtype lhs cases pick the name out of `A <: B`,
+  // leaving the supertype `B` (a `Type` node) to the generic type-name rule.
+  "TypeHead/Identifier TypeHead/ParametrizedExpression/Identifier                    TypeHeadSubtypeLhs/Identifier TypeHeadSubtypeLhs/ParametrizedExpression/Identifier": t.definition(
+    t.typeName,
+  ),
+
   // Literals
   CharLiteral: t.character,
   EscapeSequence: t.escape,
