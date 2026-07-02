@@ -1,0 +1,5 @@
+.claude/
+node_modules/
+package-lock.json
+memory/
+tmp-main-build/
