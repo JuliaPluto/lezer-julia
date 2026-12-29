@@ -479,6 +479,22 @@ Program(
 )
 
 
+# Import statements - dotted macro names - issue #54
+
+import Base.@kwdef
+import .Base.Math.@horner
+import A.@f as @g, B.value
+import A: B.@mac as @mac2
+
+==>
+Program(
+  ImportStatement(import, ImportPath(Identifier, MacroIdentifier(Identifier))),
+  ImportStatement(import, ImportPath(Identifier, Identifier, MacroIdentifier(Identifier))),
+  ImportStatement(import, ImportAlias(ImportPath(Identifier, MacroIdentifier(Identifier)), as, MacroIdentifier(Identifier)), ImportPath(Identifier, Identifier)),
+  ImportStatement(import, SelectedImport(ImportPath(Identifier), ImportAlias(ImportPath(Identifier, MacroIdentifier(Identifier)), as, MacroIdentifier(Identifier)))),
+)
+
+
 # Import statements - relative import dots and the `..` operator - issue #30
 
 import ...A
