@@ -102,7 +102,11 @@ end { kw<'end'> }
 
 // Leading dots of a relative import lex as `.`, `..` or `...` (maximal
 // munch, now that `..` is a token): `import ...A` is `...` `.A`.
-ImportPath { (('.' | EllipsisOp ~impdots | '...')+ immediateIdentifier)? Identifier (!dot immediateDot '.' Identifier)* }
+ImportPath {
+  (('.' | EllipsisOp ~impdots | '...')+ immediateIdentifier)? Identifier
+  (!dot immediateDot '.' Identifier)*
+  (!dot immediateDot '.' MacroIdentifier)?
+}
 ImportAlias { importable kwid<'as'> exportable }
 
 exportable { Identifier | MacroIdentifier | Operator | parens<exportable> }
