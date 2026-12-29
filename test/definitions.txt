@@ -45,6 +45,18 @@ Program(
 )
 
 
+# Abstract types with a trailing semicolon
+
+abstract type T; end
+abstract type S{T} <: T; end
+
+==>
+Program(
+  AbstractDefinition(abstract, type, TypeHead(Identifier), end),
+  AbstractDefinition(abstract, type, TypeHead(TypeHeadSubtype(TypeHeadSubtypeLhs(ParametrizedExpression(Identifier, BraceExpression(Identifier)), TypeComparisonOp), TypeHeadSubtypeRhs(Type(Identifier)))), end),
+)
+
+
 # Primitive type definitions
 
 primitive type T 8 end

@@ -188,7 +188,7 @@ TypeHead {
 }
 
 definition[@isGroup=Definition] {
-  ( AbstractDefinition { kwid<'abstract'> kwid<'type'> TypeHead end }
+  ( AbstractDefinition { kwid<'abstract'> kwid<'type'> TypeHead _t? end }
   | PrimitiveDefinition { kwid<'primitive'> kwid<'type'> TypeHead IntegerLiteral end }
   | StructDefinition { kwid<'mutable'>? kw<'struct'> TypeHead (_t block?)? end } // TODO: Allow skipping terminator
   | ModuleDefinition { (kw<'module'> | kw<'baremodule'>) Identifier _t? block? end }
